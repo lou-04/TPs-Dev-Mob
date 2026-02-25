@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dog Breeds</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4fff6;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    h2 {
+      color: #2e7d32;
+    }
+
+    input, select {
+      padding: 8px;
+      margin: 10px;
+      border: 2px solid #2e7d32;
+      border-radius: 6px;
+    }
+
+    #images {
+      margin-top: 20px;
+    }
+
+    img {
+      width: 150px;
+      margin: 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Dog Breeds</h2>
+
+<input type="text" id="search" placeholder="Search breed..." oninput="filterBreeds()">
+<br>
+<select id="breedSelect" onchange="loadImages()"></select>
+
+<div id="images"></div>
+
+<script>
+let breeds = [];
+
+async function loadBreeds() {
+  const res = await fetch("https://dog.ceo/api/breeds/list/all");
+  const data = await res.json();
+  breeds = Object.keys(data.message);
+  populateSelect(breeds);
+}
+
+function populateSelect(list) {
+  const select = document.getElementById("breedSelect");
+  select.innerHTML = "";
+  list.forEach(breed => {
+    const option = document.createElement("option");
+    option.value = breed;
+    option.textContent = breed;
+    select.appendChild(option);
+  });
+}
+
+function filterBreeds() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const filtered = breeds.filter(b => b.includes(search));
+  populateSelect(filtered);
+}
+
+async function loadImages() {
+  const breed = document.getElementById("breedSelect").value;
+  const res = await fetch(`https://dog.ceo/api/breed/${breed}/images`);
+  const data = await res.json();
+
+  const imagesDiv = document.getElementById("images");
+  imagesDiv.innerHTML = "";
+
+  data.message.slice(0,6).forEach(url => {
+    const img = document.createElement("img");
+    img.src = url;
+    imagesDiv.appendChild(img);
+  });
+}
+
+loadBreeds();
+</script>
+
+</body>
+</html>

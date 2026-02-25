@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Currency Converter</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4fff6;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    h2 {
+      color: #2e7d32;
+    }
+
+    input, select {
+      padding: 8px;
+      margin: 10px;
+      border: 2px solid #2e7d32;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 8px 14px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #1b5e20;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Currency Converter</h2>
+
+<input type="number" id="amount" placeholder="Amount">
+
+<select id="from">
+  <option value="USD">USD</option>
+  <option value="EUR">EUR</option>
+  <option value="GBP">GBP</option>
+</select>
+
+<select id="to">
+  <option value="USD">USD</option>
+  <option value="EUR">EUR</option>
+  <option value="GBP">GBP</option>
+</select>
+
+<br>
+<button onclick="convert()">Convert</button>
+
+<p id="result"></p>
+
+<script>
+async function convert() {
+  const amount = document.getElementById("amount").value;
+  const from = document.getElementById("from").value;
+  const to = document.getElementById("to").value;
+
+  const res = await fetch(`https://api.exchangerate.host/convert?from=${from}&to=${to}&amount=${amount}`);
+  const data = await res.json();
+
+  document.getElementById("result").textContent =
+    `${amount} ${from} = ${data.result.toFixed(2)} ${to}`;
+}
+</script>
+
+</body>
+</html>
